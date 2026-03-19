@@ -1,8 +1,8 @@
 package guru.springframework.config;
 
-import guru.springframework.services.HelloWorldEnglishServiceImpl;
+import guru.springframework.services.HelloWorldServiceEnglishImpl;
 import guru.springframework.services.HelloWorldService;
-import guru.springframework.services.HelloWorldSpanishServiceImpl;
+import guru.springframework.services.HelloWorldServiceSpanishImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -25,13 +25,13 @@ public class HelloConfig {
 	@Profile({"english", "default"})
 	HelloWorldService helloWorldEnglishService() {
 		System.out.println("[HelloConfig] - helloWorldEnglishService() - Creando el bean HelloWorldEnglishServiceImpl...");
-		return new HelloWorldEnglishServiceImpl();
+		return new HelloWorldServiceEnglishImpl();
 	}
 	
 	@Bean
 	@Profile("spanish")
 	HelloWorldService helloWorldSpanishService() {
 		System.out.println("[HelloConfig] - helloWorldSpanishService() - Creando el bean HelloWorldSpanishServiceImpl...");
-		return new HelloWorldSpanishServiceImpl();
+		return new HelloWorldServiceSpanishImpl();
 	}
 }
