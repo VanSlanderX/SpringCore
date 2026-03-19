@@ -1,8 +1,8 @@
 package guru.springframework.config;
 
-import guru.springframework.services.HelloWorldServiceEnglishImpl;
+import guru.springframework.services.HelloWorldFactory;
 import guru.springframework.services.HelloWorldService;
-import guru.springframework.services.HelloWorldServiceSpanishImpl;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -22,16 +22,36 @@ public class HelloConfig {
 	 * Cada vez que se solicite un bean de este tipo, Spring llamará a este método para crear una nueva instancia del servicio de saludos en inglés.
 	 */
 	@Bean
-	@Profile({"english", "default"})
-	HelloWorldService helloWorldEnglishService() {
-		System.out.println("[HelloConfig] - helloWorldEnglishService() - Creando el bean HelloWorldEnglishServiceImpl...");
-		return new HelloWorldServiceEnglishImpl();
+	HelloWorldFactory helloWorldFactory() {
+		System.out.println("[HelloConfig] - helloWorldFactory() - Creando el bean HelloWorldFactory");
+		return new HelloWorldFactory();
+	}
+	
+	@Bean
+	@Profile("english")
+	HelloWorldService helloWorldServiceEnglish(HelloWorldFactory factory) {
+		System.out.println("[HelloConfig] - helloWorldServiceEnglish() - Creando el bean HelloWorldServiceEnglishImpl");
+		return factory.createHelloWorldService("en");
+	}
+	
+	@Bean
+	@Profile("french")
+	HelloWorldService helloWorldServiceFrench(HelloWorldFactory factory) {
+		System.out.println("[HelloConfig] - helloWorldServiceFrench() - Creando el bean HelloWorldServiceFrenchImpl");
+		return factory.createHelloWorldService("fr");
+	}
+	
+	@Bean
+	@Profile("german")
+	HelloWorldService helloWorldServiceGerman(HelloWorldFactory factory) {
+		System.out.println("[HelloConfig] - helloWorldServiceGerman() - Creando el bean HelloWorldServiceGermanImpl");
+		return factory.createHelloWorldService("ge");
 	}
 	
 	@Bean
 	@Profile("spanish")
-	HelloWorldService helloWorldSpanishService() {
-		System.out.println("[HelloConfig] - helloWorldSpanishService() - Creando el bean HelloWorldSpanishServiceImpl...");
-		return new HelloWorldServiceSpanishImpl();
+	HelloWorldService helloWorldServiceSpanish(HelloWorldFactory factory) {
+		System.out.println("[HelloConfig] - helloWorldServiceSpanish() - Creando el bean HelloWorldServiceSpanishImpl");
+		return factory.createHelloWorldService("sp");
 	}
 }
