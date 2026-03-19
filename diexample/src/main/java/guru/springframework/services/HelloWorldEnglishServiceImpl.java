@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
  * HelloWorldService para diferentes perfiles (por ejemplo, "spanish", "french", etc.) y seleccionar 
  * cuál usar en tiempo de ejecución según el perfil activo.
  */
-@Profile("english")
+@Profile({"english", "default"}) 	// Este bean se cargará si el perfil es "english" o si no se ha especificado ningún perfil (default).
 @Component
 public class HelloWorldEnglishServiceImpl implements HelloWorldService {
 
