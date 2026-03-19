@@ -9,10 +9,10 @@ import guru.springframework.controllers.GreetingController;
 
 /**
  * La anotacion @ComponentScan se utiliza para especificar los paquetes que Spring debe escanear para encontrar componentes, servicios y controladores.
- * En este caso, Spring escanea los paquetes "guru.springframework.controllers" y "guru.springframework.services" para detectar
- * las clases anotadas con @Controller, @Service, @Component, etc.
+ * En este caso, Spring escanea los paquetes bajo "guru.springframework" para detectar y registrar los beans definidos en esos paquetes,
+ * como el controlador de saludos (GreetingController) y los servicios de saludos (HelloWorldService).
  */
-@ComponentScan(basePackages = {"guru.springframework.controllers", "guru.springframework.services"})
+@ComponentScan(basePackages = {"guru.springframework"})
 @SpringBootApplication
 public class DependencyInjectionApplication {
 
