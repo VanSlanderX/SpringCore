@@ -1,19 +1,18 @@
-package guru.springframework;
+package springboot;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.ComponentScan;
 
 import guru.springframework.controllers.GreetingController;
 
 /**
- * La anotacion @SpringBootApplication es una anotación de conveniencia que agrega:
- * - @Configuration: Indica que la clase puede contener definiciones de beans.
- * - @EnableAutoConfiguration: Habilita la configuración automática de Spring Boot.
- * - @ComponentScan: Permite a Spring escanear el paquete actual y sus subpaquetes para detectar 
- *   componentes, servicios y otras clases anotadas con @Component, @Service, @Repository, etc.
- * Esto facilita la configuración y el arranque de la aplicación, ya que Spring Boot se encargará de configurar automáticamente los beans y componentes necesarios.
+ * La anotacion @ComponentScan se utiliza para especificar los paquetes que Spring debe escanear para encontrar componentes, servicios y controladores.
+ * En este caso, Spring escanea los paquetes "guru.springframework.controllers" y "guru.springframework.services" para detectar
+ * las clases anotadas con @Controller, @Service, @Component, etc.
  */
+@ComponentScan(basePackages = {"guru.springframework.controllers", "guru.springframework.services"})
 @SpringBootApplication
 public class DependencyInjectionApplication {
 
