@@ -5,7 +5,7 @@ import guru.springframework.services.HelloWorldService;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
+import org.springframework.context.annotation.Primary;
 
 /** 
  * La anotacion @Configuration se utiliza para indicar que esta clase es una clase de configuración de Spring.
@@ -28,28 +28,25 @@ public class HelloConfig {
 	}
 	
 	@Bean
-	@Profile("english")
 	HelloWorldService helloWorldServiceEnglish(HelloWorldFactory factory) {
 		System.out.println("[HelloConfig] - helloWorldServiceEnglish() - Creando el bean HelloWorldServiceEnglishImpl");
 		return factory.createHelloWorldService("en");
 	}
 	
 	@Bean
-	@Profile("french")
 	HelloWorldService helloWorldServiceFrench(HelloWorldFactory factory) {
 		System.out.println("[HelloConfig] - helloWorldServiceFrench() - Creando el bean HelloWorldServiceFrenchImpl");
 		return factory.createHelloWorldService("fr");
 	}
 	
 	@Bean
-	@Profile("german")
+	@Primary	// La anotación @Primary se utiliza para indicar que este bean debe ser el candidato principal para la inyección cuando hay múltiples beans del mismo tipo disponibles.
 	HelloWorldService helloWorldServiceGerman(HelloWorldFactory factory) {
 		System.out.println("[HelloConfig] - helloWorldServiceGerman() - Creando el bean HelloWorldServiceGermanImpl");
 		return factory.createHelloWorldService("ge");
 	}
 	
 	@Bean
-	@Profile("spanish")
 	HelloWorldService helloWorldServiceSpanish(HelloWorldFactory factory) {
 		System.out.println("[HelloConfig] - helloWorldServiceSpanish() - Creando el bean HelloWorldServiceSpanishImpl");
 		return factory.createHelloWorldService("sp");
