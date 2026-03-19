@@ -22,11 +22,17 @@ public class DemoApplication {
 		ApplicationContext ctx =  SpringApplication.run(DemoApplication.class, args);
 		System.out.println("[DemoApplication] - main() - Contexto de la aplicación cargado: " + ctx.getDisplayName());
 		
-		HelloWorld helloWorld = ctx.getBean(HelloWorld.class);
-		System.out.println("[DemoApplication] - main() - Bean HelloWorld obtenido del contexto:" + helloWorld);
+		InjectedByConstructorService injectedByConstructorService = (InjectedByConstructorService) ctx.getBean("injectedByConstructorService");
+		System.out.println("\n[DemoApplication] - main() - Bean 'injectedByConstructorService' obtenido: " + injectedByConstructorService);
 		
-		System.out.println("[DemoApplication] - main() - Llamando al método sayHello() del bean HelloWorld...");
-		helloWorld.sayHello();
+		System.out.println("[DemoApplication] - main() - Llamando al método retrieveMessage() del servicio inyectado por constructor...");
+		injectedByConstructorService.retrieveMessage();
+		
+		InjectedBySetterService injectedBySetterService = (InjectedBySetterService) ctx.getBean("injectedBySetterService");
+		System.out.println("\n[DemoApplication] - main() - Bean 'injectedBySetterService ' obtenido: " + injectedBySetterService);
+		
+		System.out.println("[DemoApplication] - main() - Llamando al método retrieveMessage() del servicio inyectado por setter...");
+		injectedBySetterService.retrieveMessage();
 		
 	}
 
