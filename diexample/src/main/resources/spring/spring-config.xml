@@ -10,27 +10,13 @@
 	<!-- Component scanning to automatically detect and register beans in the specified package -->
 	<context:component-scan base-package="guru.springframework"/>
 	
+	<!-- Importing additional Spring configuration from another XML file -->
+	<import resource="classpath*:spring/helloworld-config.xml"/>
+	
 	<!-- Bean definition for the GreetingController, which will be managed by Spring -->
 	<bean id="greetingController" class="guru.springframework.controllers.GreetingController">
 		<property name="helloWorldService" ref="helloWorldServiceEnglish"/>
 		<property name="helloWorldServiceSpanish" ref="helloWorldServiceSpanish"/>
-	</bean>
-	
-	<!-- Bean definition for the HelloWorldFactory, which will be used to create instances of HelloWorldService -->
-	<bean id="helloWorldFactory" class="guru.springframework.services.HelloWorldFactory"/>
-	
-	<!-- Bean definitions for HelloWorldService instances in different languages, created using the factory bean -->
-	<bean id="helloWorldServiceEnglish" factory-bean="helloWorldFactory" factory-method="createHelloWorldService">
-        <constructor-arg value="en"/>
-    </bean>
-	<bean id="helloWorldServiceFrench" factory-bean="helloWorldFactory" factory-method="createHelloWorldService">
-        <constructor-arg value="fr"/>
-    </bean>
-    <bean id="helloWorldServiceGerman" factory-bean="helloWorldFactory" factory-method="createHelloWorldService" primary="true">
-        <constructor-arg value="ge"/>
-    </bean>
-    <bean id="helloWorldServiceSpanish" factory-bean="helloWorldFactory" factory-method="createHelloWorldService">
-        <constructor-arg value="sp"/>
-    </bean>  
+	</bean> 
 	
 </beans>

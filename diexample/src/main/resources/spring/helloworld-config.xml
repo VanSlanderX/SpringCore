@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spring configuration file for the Dependency Injection example.
+     This file defines the beans and their dependencies.
+     It is located in the classpath under src/main/resources/spring/ -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:context="http://www.springframework.org/schema/context"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+	
+	<!-- Bean definition for the HelloWorldFactory, which will be used to create instances of HelloWorldService -->
+	<bean id="helloWorldFactory" class="guru.springframework.services.HelloWorldFactory"/>
+	
+	<!-- Bean definitions for HelloWorldService instances in different languages, created using the factory bean -->
+	<bean id="helloWorldServiceEnglish" factory-bean="helloWorldFactory" factory-method="createHelloWorldService">
+        <constructor-arg value="en"/>
+    </bean>
+	<bean id="helloWorldServiceFrench" factory-bean="helloWorldFactory" factory-method="createHelloWorldService">
+        <constructor-arg value="fr"/>
+    </bean>
+    <bean id="helloWorldServiceGerman" factory-bean="helloWorldFactory" factory-method="createHelloWorldService" primary="true">
+        <constructor-arg value="ge"/>
+    </bean>
+    
+    <beans profile="spanish">
+    	<import resource="classpath*:spring/spanish-hello-world.xml"/>
+    </beans>
+    
+</beans>

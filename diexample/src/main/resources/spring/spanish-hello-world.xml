@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spring configuration file for the Dependency Injection example.
+     This file defines the beans and their dependencies.
+     It is located in the classpath under src/main/resources/spring/ -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:context="http://www.springframework.org/schema/context"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+	
+	<!-- Bean definition for the HelloWorldFactory, which will be used to create instances of HelloWorldService -->
+	<bean id="helloWorldServiceSpanish" factory-bean="helloWorldFactory" factory-method="createHelloWorldService">
+        <constructor-arg value="sp"/>
+    </bean>
+
+</beans>
