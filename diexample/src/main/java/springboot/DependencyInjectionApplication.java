@@ -3,16 +3,19 @@ package springboot;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.ComponentScan;
+//import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.ImportResource;
 
 import guru.springframework.controllers.GreetingController;
 
 /**
- * La anotacion @ComponentScan se utiliza para especificar los paquetes que Spring debe escanear para encontrar componentes, servicios y controladores.
- * En este caso, Spring escanea los paquetes bajo "guru.springframework" para detectar y registrar los beans definidos en esos paquetes,
- * como el controlador de saludos (GreetingController) y los servicios de saludos (HelloWorldService).
+ * La anotación @ImportResource se utiliza para importar un archivo de configuración XML en una aplicación Spring Boot.
+ * Esto permite que la aplicación cargue los beans definidos en el archivo XML y los integre con el contexto de Spring Boot.
+ * En este caso, se está importando el archivo "spring-config.xml" que se encuentra en el classpath de la aplicación. 
+ * Esto es útil para aprovechar configuraciones existentes o para definir beans de una manera más tradicional utilizando XML.
  */
-@ComponentScan(basePackages = {"guru.springframework"})
+@ImportResource("classpath:/spring/spring-config.xml")
+//@ComponentScan(basePackages = {"guru.springframework"})
 @SpringBootApplication
 public class DependencyInjectionApplication {
 
