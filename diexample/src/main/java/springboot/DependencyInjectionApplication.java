@@ -3,7 +3,6 @@ package springboot;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
-//import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.ImportResource;
 
 import guru.springframework.controllers.GreetingController;
@@ -15,7 +14,6 @@ import guru.springframework.controllers.GreetingController;
  * Esto es útil para aprovechar configuraciones existentes o para definir beans de una manera más tradicional utilizando XML.
  */
 @ImportResource("classpath:/spring/spring-config.xml")
-//@ComponentScan(basePackages = {"guru.springframework"})
 @SpringBootApplication
 public class DependencyInjectionApplication {
 
