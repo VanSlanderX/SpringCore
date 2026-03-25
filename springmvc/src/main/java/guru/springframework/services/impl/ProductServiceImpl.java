@@ -70,5 +70,10 @@ public class ProductServiceImpl implements ProductService {
 		products.put(product5.getId(), product5);
 		
 	}
+
+	@Override
+	public Product getProductById(Integer id) {
+		return products.get(id);
+	}
 	
 }
