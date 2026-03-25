@@ -6,4 +6,5 @@ import java.util.List;
 public interface ProductService {
 	List<Product> listAll();
 	Product getProductById(Integer id);
+	Product saveOrUpdateProduct(Product product);
 }

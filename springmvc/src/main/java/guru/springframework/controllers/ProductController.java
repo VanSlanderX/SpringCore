@@ -1,12 +1,13 @@
 package guru.springframework.controllers;
 
+import guru.springframework.domain.Product;
+import guru.springframework.services.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-
-import guru.springframework.services.ProductService;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class ProductController {
@@ -34,4 +35,20 @@ public class ProductController {
 		return "product";		// El nombre de la vista que se va a renderizar, en este caso, "product.html".
 	}
 	
+	@GetMapping("/product/new")
+	public String newProduct(Model model) {
+		
+		model.addAttribute("product", new Product());	// Aquí se está creando un nuevo producto vacío para el formulario de creación.
+		
+		return "productform";	// El nombre de la vista que se va a renderizar, en este caso, "productform.html".
+	}
+	
+	@PostMapping("/product")
+	public String saveOrUpdateProduct(Product product) {
+		
+		Product savedProduct = productService.saveOrUpdateProduct(product);	// Aquí se está guardando o actualizando el producto utilizando el servicio.
+		
+		return "redirect:/product/" + savedProduct.getId();	// Redirige a la página del producto recién guardado o actualizado.
+	}
+		
 }

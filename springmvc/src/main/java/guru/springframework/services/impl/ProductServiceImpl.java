@@ -4,10 +4,10 @@ import guru.springframework.domain.Product;
 import guru.springframework.services.ProductService;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.stereotype.Service;
 
 /**
@@ -74,6 +74,23 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Product getProductById(Integer id) {
 		return products.get(id);
+	}
+	
+	@Override
+	public Product saveOrUpdateProduct(Product product) {
+		if (product != null) {
+			if (product.getId() == null) {
+				product.setId(getNextId());
+			}
+			products.put(product.getId(), product);
+			return product;
+		} else {
+			throw new RuntimeException("Product cannot be null");
+		}
+	}
+	
+	private Integer getNextId() {
+		return Collections.max(products.keySet()) + 1;
 	}
 	
 }
