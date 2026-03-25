@@ -58,5 +58,12 @@ public class ProductController {
 		
 		return "productform";	// El nombre de la vista que se va a renderizar, en este caso, "productform.html", que se reutiliza para la edición.
 	}
+	
+	@GetMapping("/product/delete/{id}")
+	public String deleteProduct(@PathVariable Integer id) {
 		
+		productService.deleteProduct(id);	// Aquí se está eliminando el producto utilizando su ID.
+		
+		return "redirect:/products";	// Redirige a la lista de productos después de eliminar el producto.
+	}
 }

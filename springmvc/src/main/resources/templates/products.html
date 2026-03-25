@@ -21,6 +21,7 @@
               <th>Image</th>
               <th>List</th>
 			  <th>Edit</th>
+			  <th>Delete</th>
             </tr>
           </thead>
           <tbody>
@@ -31,6 +32,7 @@
               <td th:text="${product.imageUrl}"></td>
               <td><a th:href="${'/product/' + product.id}" class="btn btn-primary">View</a></td>
 			  <td><a th:href="${'/product/edit/' + product.id}" class="btn btn-primary">Edit</a></td>
+			  <td><a th:href="${'/product/delete/' + product.id}" class="btn btn-primary">Delete</a></td>
             </tr>
           </tbody>
         </table>
