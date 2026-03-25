@@ -20,6 +20,7 @@
               <th>Price</th>
               <th>Image</th>
               <th>List</th>
+			  <th>Edit</th>
             </tr>
           </thead>
           <tbody>
@@ -29,6 +30,7 @@
               <td th:text="${product.price}"></td>
               <td th:text="${product.imageUrl}"></td>
               <td><a th:href="${'/product/' + product.id}" class="btn btn-primary">View</a></td>
+			  <td><a th:href="${'/product/edit/' + product.id}" class="btn btn-primary">Edit</a></td>
             </tr>
           </tbody>
         </table>

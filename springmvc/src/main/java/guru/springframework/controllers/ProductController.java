@@ -50,5 +50,13 @@ public class ProductController {
 		
 		return "redirect:/product/" + savedProduct.getId();	// Redirige a la página del producto recién guardado o actualizado.
 	}
+	
+	@GetMapping("/product/edit/{id}")
+	public String editProduct(@PathVariable Integer id, Model model) {
+		
+		model.addAttribute("product", productService.getProductById(id));	// Aquí se está obteniendo el producto a editar utilizando su ID.
+		
+		return "productform";	// El nombre de la vista que se va a renderizar, en este caso, "productform.html", que se reutiliza para la edición.
+	}
 		
 }
