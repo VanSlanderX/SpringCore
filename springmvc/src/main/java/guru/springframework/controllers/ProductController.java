@@ -24,7 +24,7 @@ public class ProductController {
 		
 		model.addAttribute("products", productService.listAll());
 		
-		return "products";		// El nombre de la vista que se va a renderizar, en este caso, "products.html".
+		return "productlist";		// El nombre de la vista que se va a renderizar, en este caso, "products.html".
 	}
 	
 	@GetMapping("/product/{id}")
