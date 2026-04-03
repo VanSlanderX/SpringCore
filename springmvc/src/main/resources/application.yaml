@@ -2,3 +2,22 @@ spring:
   application:
     name: springmvc
 
+  # H2 Database Configuration 
+  datasource: 
+    url: jdbc:h2:mem:testdb    # crea una base en memoria llamada testdb 
+    driver-class-name: org.h2.Driver 
+    username: sa 
+    password: 
+
+  # Enable H2 Console 
+  h2: 
+    console: 
+      enabled: true    # activa la consola H2 
+      path: /h2-console    # ruta para acceder a la consola H2 (http://localhost:8080/h2-console) 
+    file: ./data/testdb    # Permite guardar los datos en un archivo para persistencia entre reinicios 
+
+  # JPA Configuration 
+  jpa: 
+    hibernate: 
+      ddl-auto: update    # permite que Hibernate cree/actualice las tablas automáticamente 
+    show-sql: true    # muestra las queries en consola para depuración 
