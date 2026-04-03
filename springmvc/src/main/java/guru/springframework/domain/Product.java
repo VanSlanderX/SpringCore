@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Version;
 import java.math.BigDecimal;
 
 /**
@@ -25,6 +26,16 @@ public class Product implements DomainObject {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO) 
 	private Integer id;
+	
+	/**
+	 * La anotacion @Version se utiliza para implementar el control de concurrencia optimista en JPA. 
+	 * Esto significa que cada vez que se actualice una entidad, el valor del campo version se incrementará automáticamente. 
+	 * Si dos transacciones intentan actualizar la misma entidad al mismo tiempo, JPA verificará el valor de version para asegurarse de que no haya conflictos. 
+	 * Si el valor de version ha cambiado desde que se cargó la entidad, JPA lanzará una excepción OptimisticLockException, lo que permite manejar adecuadamente los conflictos de concurrencia.
+	 */ 
+	@Version
+	private Integer version; 
+	
 	private String description;
 	private BigDecimal price;
 	private String imageUrl;
@@ -35,6 +46,14 @@ public class Product implements DomainObject {
 	
 	public void setId(Integer id) {
 		this.id = id;
+	}
+	
+	public Integer getVersion() {
+		return version;
+	}
+	
+	public void setVersion(Integer version) {
+		this.version = version;
 	}
 	
 	public String getDescription() {
