@@ -7,6 +7,7 @@ import guru.springframework.services.ProductService;
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 /**
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Service;
  * En resumen, esta clase es una implementación simple de un servicio de productos que proporciona una lista de productos predefinidos para su uso en la aplicación.
  */
 @Service
+@Profile(value = "map")
 public class ProductServiceImpl extends AbstractMapService implements ProductService {
 	
 	@Override

@@ -1,6 +1,8 @@
 spring:
   application:
     name: springmvc
+  profiles:
+    active: jpadao
 
   # H2 Database Configuration 
   datasource: 
@@ -8,6 +10,13 @@ spring:
     driver-class-name: org.h2.Driver 
     username: sa 
     password: 
+
+    # configuración de HikariCP para mejorar el rendimiento de las conexiones a la base de datos
+    hikari:
+      maximum-pool-size: 10       # Configura el tamaño máximo del pool de conexiones HikariCP
+      connection-timeout: 30000   # Tiempo de espera en milisegundos para obtener una conexión del pool (30 segundos)
+      idle-timeout: 600000        # Tiempo de espera en milisegundos para conexiones inactivas (10 minutos)
+      max-lifetime: 1800000       # Tiempo máximo de vida de una conexión en milisegundos (30 minutos)
 
   # Enable H2 Console 
   h2: 
@@ -21,3 +30,5 @@ spring:
     hibernate: 
       ddl-auto: update    # permite que Hibernate cree/actualice las tablas automáticamente 
     show-sql: true    # muestra las queries en consola para depuración 
+
+  
