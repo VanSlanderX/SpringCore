@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-public class IndexControllerTest {
+class IndexControllerTest {
 
 	private MockMvc mockMvc;
 	private IndexController indexController;
@@ -19,7 +19,7 @@ public class IndexControllerTest {
 	 * Esto permite realizar pruebas unitarias en el controlador sin necesidad de iniciar un servidor web completo, lo que hace que las pruebas sean más rápidas y eficientes. 
 	 */
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
 		indexController = new IndexController();
 		mockMvc = MockMvcBuilders.standaloneSetup(indexController).build();
 	}
@@ -29,7 +29,7 @@ public class IndexControllerTest {
 	 * Esto se logra utilizando el objeto MockMvc para realizar la solicitud y luego utilizando las expectativas para verificar el resultado.
 	 */
 	@Test
-	public void testMockMVC() throws Exception {
+	void testMockMVC() throws Exception {
 		mockMvc.perform(get("/"))
 			.andExpect(status().isOk())
 			.andExpect(view().name("index"));

@@ -28,7 +28,7 @@ import org.mockito.MockitoAnnotations;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-public class ProductControllerTest {
+class ProductControllerTest {
 
 	/** La anotación @Mock se utiliza para crear un objeto simulado (mock) de la clase ProductService,
 	 *  lo que permite realizar pruebas unitarias sin depender de la implementación real del servicio. 
@@ -47,19 +47,19 @@ public class ProductControllerTest {
 	private MockMvc mockMvc;
 	
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
 		MockitoAnnotations.openMocks(this);		// Inicializa los mocks y las inyecciones de dependencias
 		mockMvc = MockMvcBuilders.standaloneSetup(productController).build();	// Configura MockMvc para probar el controlador
 	}
 	
 	@Test
-	public void testList() throws Exception {
+	void testList() throws Exception {
 		
 		List<Product> products = new ArrayList<>();
 		products.add(new Product());
 		products.add(new Product());
 		
-		when(productService.listAll()).thenReturn(products);	// Configura el comportamiento del mock para devolver una lista de productos
+		when(productService.listAll()).thenReturn((List) products);	// Configura el comportamiento del mock para devolver una lista de productos
 		
 		mockMvc.perform(get("/products"))		// Realiza una solicitud GET a la URL "/products"
 			.andExpect(status().isOk())			// Verifica que el estado de la respuesta sea 200 OK
@@ -68,12 +68,12 @@ public class ProductControllerTest {
 	}
 	
 	@Test
-	public void testShow() throws Exception {
+	void testShow() throws Exception {
 		
 		Integer id = 1;
 		
 		// Configura el comportamiento del mock para devolver un producto específico cuando se llame al método getById con el ID 1
-		when(productService.getProductById(id)).thenReturn(new Product());
+		when(productService.getById(id)).thenReturn(new Product());
 		
 		mockMvc.perform(get("/product/1"))		// Realiza una solicitud GET a la URL "/product/1"
 			.andExpect(status().isOk())			// Verifica que el estado de la respuesta sea 200 OK
@@ -82,7 +82,7 @@ public class ProductControllerTest {
 	}
 	
 	@Test
-	public void testNewProduct() throws Exception {
+	void testNewProduct() throws Exception {
 		
 		mockMvc.perform(get("/product/new"))		// Realiza una solicitud GET a la URL "/product/new"
 			.andExpect(status().isOk())				// Verifica que el estado de la respuesta sea 200 OK
@@ -91,7 +91,7 @@ public class ProductControllerTest {
 	}
 	
 	@Test
-    public void testSaveOrUpdate() throws Exception {
+    void testSaveOrUpdate() throws Exception {
 		
         Integer id = 1;
         String description = "Test Description";
@@ -104,7 +104,7 @@ public class ProductControllerTest {
         returnProduct.setPrice(price);
         returnProduct.setImageUrl(imageUrl);
 
-        when(productService.saveOrUpdateProduct(any(Product.class))).thenReturn(returnProduct);
+        when(productService.saveOrUpdate(any(Product.class))).thenReturn(returnProduct);
 
         mockMvc.perform(post("/product")
         		.param("id", "1")
@@ -116,7 +116,7 @@ public class ProductControllerTest {
 
         //verify properties of bound object
         ArgumentCaptor<Product> boundProduct = ArgumentCaptor.forClass(Product.class);
-        verify(productService).saveOrUpdateProduct(boundProduct.capture());
+        verify(productService).saveOrUpdate(boundProduct.capture());
 
         assertEquals(id, boundProduct.getValue().getId());
         assertEquals(description, boundProduct.getValue().getDescription());
@@ -125,12 +125,12 @@ public class ProductControllerTest {
     }
 	
 	@Test
-	public void testEdit() throws Exception {
+	void testEdit() throws Exception {
 		
 		Integer id = 1;
 		
 		// Configura el comportamiento del mock para devolver un producto específico cuando se llame al método getById con el ID 1
-		when(productService.getProductById(id)).thenReturn(new Product());
+		when(productService.getById(id)).thenReturn(new Product());
 		
 		mockMvc.perform(get("/product/edit/1"))		// Realiza una solicitud GET a la URL "/product/edit/1"
 			.andExpect(status().isOk())				// Verifica que el estado de la respuesta sea 200 OK
@@ -139,7 +139,7 @@ public class ProductControllerTest {
 	}
 	
 	@Test
-	public void testDelete() throws Exception {
+	void testDelete() throws Exception {
 		
 		Integer id = 1;
 		
@@ -147,7 +147,7 @@ public class ProductControllerTest {
 			.andExpect(status().is3xxRedirection())	// Verifica que la respuesta sea una redirección (código de estado 3xx)
 			.andExpect(view().name("redirect:/products"));	// Verifica que se redirija a la URL "/products" después de eliminar el producto
 		
-		verify(productService).deleteProduct(id);		// Verifica que el método deleteProduct del servicio haya sido llamado con el ID correcto
+		verify(productService).delete(id);		// Verifica que el método deleteProduct del servicio haya sido llamado con el ID correcto
 	}
 	
 }
