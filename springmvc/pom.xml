@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.4</version>
+		<version>4.0.5</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>guru.springframework</groupId>
@@ -45,11 +45,11 @@
             <artifactId>bootstrap</artifactId>
             <version>5.3.8</version>
         </dependency>
-        <dependency>
+        <!--dependency>
             <groupId>org.webjars</groupId>
             <artifactId>jquery</artifactId>
             <version>4.0.0</version>
-        </dependency>
+        </dependency-->
 		
 		<!-- Spring Data -->
 		<dependency>

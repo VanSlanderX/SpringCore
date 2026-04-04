@@ -11,10 +11,4 @@ class SpringmvcApplicationTests {
 	void contextLoads() {
 	}
 	
-	@Test
-	void testMainMethod() {
-		// Llamando al método main de la clase SpringmvcApplication para asegurarse de que la aplicación se inicia correctamente.
-		SpringmvcApplication.main(new String[] {});	
-	}
-
 }

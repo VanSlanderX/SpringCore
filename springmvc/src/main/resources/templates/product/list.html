@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Spring Core Online Tutorial - List Products</title>
+	<!-- Importar Bootstrap desde WebJars -->
+	<link rel="stylesheet" href="/webjars/bootstrap/5.3.8/css/bootstrap.min.css"/>
+  </head>
+  <body>
+    <div class="container">    
+      <div th:if="${not #lists.isEmpty(products)}">
+        <h2>Product List</h2>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Image</th>
+              <th>List</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="product : ${products}">
+              <td th:text="${product.id}"></td>
+              <td th:text="${product.description}"></td>
+              <td th:text="${product.price}"></td>
+              <td th:text="${product.imageUrl}"></td>
+              <td><a th:href="${'/product/show/' + product.id}" class="btn btn-primary">View</a></td>
+              <td><a th:href="${'/product/edit/' + product.id}" class="btn btn-primary">Edit</a></td>
+              <td><a th:href="${'/product/delete/' + product.id}" class="btn btn-primary">Delete</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row">
+        <div class="col-sm-3">
+          <a href="/product/new" class="btn btn-default">New Product</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-3">
+          <a href="/index" class="btn btn-default">Index</a>
+        </div>
+      </div>
+    </div>
+  </body>    
+</html> 

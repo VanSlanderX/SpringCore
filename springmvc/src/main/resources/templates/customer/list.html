@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Spring Core Online Tutorial - List Products</title>
+    <!-- Importar Bootstrap desde WebJars -->
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.8/css/bootstrap.min.css"/>
+  </head>
+  <body>
+    <div class="container mt-5">    
+      <div th:if="${not #lists.isEmpty(customers)}">
+        <h2>Customer List</h2>
+        <table class="table table-striped">
+          <tr>
+            <th>Id</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+			<th>Phone Number</th>
+			<th>Address Line 1</th>
+			<th>Address Line 2</th>
+			<th>City</th>
+			<th>State</th>
+			<th>Zip code</th>
+            <th>Show</th>
+            <th>Edit</th>
+            <th>Delete</th>
+          </tr>
+          <tr th:each="customer : ${customers}">
+            <td th:text="${customer.id}"></td>
+            <td th:text="${customer.firstName}"></td>
+            <td th:text="${customer.lastName}"></td>
+            <td th:text="${customer.email}"></td>
+			<td th:text="${customer.phoneNumber}"></td>
+			<td th:text="${customer.addressLine1}"></td>
+			<td th:text="${customer.addressLine2}"></td>
+			<td th:text="${customer.city}"></td>
+			<td th:text="${customer.state}"></td>
+			<td th:text="${customer.zipCode}"></td>
+            <td><a th:href="${'/customer/show/' + customer.id}" class="btn btn-primary">View</a> </td>
+            <td><a th:href="${'/customer/edit/' + customer.id}" class="btn btn-primary">Edit</a> </td>
+            <td><a th:href="${'/customer/delete/' + customer.id}" class="btn btn-primary">Delete</a> </td>
+          </tr>
+        </table>
+      </div>
+      <div class="row">
+        <div class="col-sm-3">
+          <a href="/customer/new" class="btn btn-default">New Customer</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-3">
+          <a href="/index" class="btn btn-default">Index</a>
+        </div>
+      </div>
+    </div>
+  </body>    
+</html> 
